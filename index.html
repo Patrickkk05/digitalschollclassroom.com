@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Classroom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <img class="logo" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=80&q=80" alt="School logo" />
+      <div>
+        <h1>School Classroom</h1>
+        <p>Un site simplu pentru profesor si elev. Conecte-te si vezi orarul clasei tale.</p>
+      </div>
+    </div>
+    <div class="search-bar">
+      <form id="search-form">
+        <label class="search-label" for="search-role">Cauta:</label>
+        <select id="search-role" aria-label="Selecteaza rolul pentru conectare">
+          <option value="">Selecteaza director, profesor sau elev</option>
+          <option value="director">Director</option>
+          <option value="profesor">Profesor</option>
+          <option value="elev">Elev</option>
+        </select>
+        <button type="submit">Mergi la conectare</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="role-panel">
+      <article class="role-card">
+        <strong>Profesor</strong>
+        <p>Conecteaza-te cu email-ul profesorului si gestioneaza elevii clasei.</p>
+        <button type="button" id="btn-profesor">Intra ca Profesor</button>
+      </article>
+      <article class="role-card">
+        <strong>Elev</strong>
+        <p>Conecteaza-te cu email-ul tau si vezi orarul clasei tale.</p>
+        <button type="button" id="btn-elev">Intra ca Elev</button>
+      </article>
+      <article class="role-card">
+        <strong>Director</strong>
+        <p>Conecteaza-te ca director si adauga profesori sau elevi in sistem.</p>
+        <button type="button" id="btn-director">Intra ca Director</button>
+      </article>
+    </section>
+
+    <section class="hero-images">
+      <article class="hero-card">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Scoala moderna" />
+        <div class="hero-caption">Scoala moderna</div>
+      </article>
+      <article class="hero-card">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Elevi la ore" />
+        <div class="hero-caption">Elevi la ore</div>
+      </article>
+      <article class="hero-card">
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80" alt="Copii care �nva?a �mpreuna" />
+        <div class="hero-caption">Copii care invata impreuna</div>
+      </article>
+    </section>
+
+    <section id="profesor-dashboard" class="dashboard">
+      <div class="dashboard-grid">
+        <div class="main-panel">
+          <div class="dashboard-header">
+            <h2>Panou Profesor</h2>
+            <button class="menu-button" id="profesor-menu-button" type="button">☰</button>
+          </div>
+          <div class="weekday-menu hidden" id="profesor-weekdays">
+            <button type="button" data-day="Luni">Luni</button>
+            <button type="button" data-day="Marti">Marti</button>
+            <button type="button" data-day="Miercuri">Miercuri</button>
+            <button type="button" data-day="Joi">Joi</button>
+            <button type="button" data-day="Vineri">Vineri</button>
+          </div>
+          <p id="profesor-info">Bun venit! Autentifica-te ca profesor pentru a vedea orarul ?i clasa ta.</p>
+          <div id="profesor-class-details" class="hidden">
+            <p><strong>Clasa selectata:</strong> <span id="profesor-class-name"></span></p>
+            <p><strong>Materii:</strong> <span id="profesor-class-subjects"></span></p>
+          </div>
+          <div id="profesor-student-manager" class="hidden">
+            <h3>Gestioneaza elevi</h3>
+            <label>
+              Email elev
+              <input type="email" id="new-student-email" placeholder="elev@exemplu.ro" />
+            </label>
+            <label>
+              Clasa elev
+              <select id="new-student-class">
+                <option value="">Selecteaza clasa</option>
+                <option value="Clasa a V-a A">Clasa a V-a A</option>
+                <option value="Clasa a V-a B">Clasa a V-a B</option>
+                <option value="Clasa a VI-a A">Clasa a VI-a A</option>
+                <option value="Clasa a VI-a B">Clasa a VI-a B</option>
+                <option value="Clasa a VII-a A">Clasa a VII-a A</option>
+                <option value="Clasa a VII-a B">Clasa a VII-a B</option>
+                <option value="Clasa a VII-a C">Clasa a VII-a C</option>
+              </select>
+            </label>
+            <button id="add-student-btn" type="button">Creeaza cont elev</button>
+            <p class="error-message hidden" id="student-add-error"></p>
+            <h4>Elevi crea?i</h4>
+            <ul class="class-list" id="student-list"></ul>
+          </div>
+        </div>
+
+        <aside class="summary-panel">
+          <h3>Orar Profesor</h3>
+          <p class="notice" id="profesor-notice">Dupa conectare, vei vedea orarul si elevii pentru clasa selectata.</p>
+          <ul class="class-list" id="profesor-schedule"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="elev-dashboard" class="dashboard">
+      <div class="dashboard-grid">
+        <div class="main-panel">
+          <div class="dashboard-header">
+            <h2>Panou Elev</h2>
+            <button class="menu-button" id="elev-menu-button" type="button">☰</button>
+          </div>
+          <div class="weekday-menu hidden" id="elev-weekdays">
+            <button type="button" data-day="Luni">Luni</button>
+            <button type="button" data-day="Marti">Marti</button>
+            <button type="button" data-day="Miercuri">Miercuri</button>
+            <button type="button" data-day="Joi">Joi</button>
+            <button type="button" data-day="Vineri">Vineri</button>
+          </div>
+          <p id="elev-info">Salut! Autentifica-te ca elev pentru a vedea orarul clasei tale.</p>
+          <div class="class-grid">
+            <article class="subject-card">
+              <h4>Matematica</h4>
+              <p>Lucreaza la exercitii, teme si explicatii pentru algebra si geometrie.</p>
+            </article>
+            <article class="subject-card">
+              <h4>Rom�na</h4>
+              <p>Studiaza literatura, gramatica si scriere creativa pentru orele viitoare.</p>
+            </article>
+            <article class="subject-card">
+              <h4>Engleza</h4>
+              <p>Exerseaza vocabularul, conversatiile si textele in limba engleza.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="summary-panel">
+          <h3>Orar Elev</h3>
+          <p class="notice" id="elev-notice">Dupa conectare, vei vedea orarul clasei tale.</p>
+          <ul class="class-list" id="elev-schedule"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="director-dashboard" class="dashboard">
+      <div class="dashboard-grid">
+        <div class="main-panel">
+          <div class="dashboard-header">
+            <h2>Panou Director</h2>
+          </div>
+          <p id="director-info">Salut Director! Autentifica-te pentru a gestiona profesorii si elevii.</p>
+          <div id="director-manager" class="hidden">
+            <h3>Adauga profesori</h3>
+            <label>
+              Email profesor
+              <input type="email" id="new-prof-email" placeholder="profesor@exemplu.ro" />
+            </label>
+            <button id="add-prof-btn" type="button">Adauga Profesor</button>
+            <p class="error-message hidden" id="prof-add-error"></p>
+
+            <h3>Adauga elevi</h3>
+            <label>
+              Email elev
+              <input type="email" id="director-student-email" placeholder="elev@exemplu.ro" />
+            </label>
+            <label>
+              Clasa elev
+              <select id="director-student-class">
+                <option value="">Selecteaza clasa</option>
+                <option value="Clasa a V-a A">Clasa a V-a A</option>
+                <option value="Clasa a V-a B">Clasa a V-a B</option>
+                <option value="Clasa a VI-a A">Clasa a VI-a A</option>
+                <option value="Clasa a VI-a B">Clasa a VI-a B</option>
+                <option value="Clasa a VII-a A">Clasa a VII-a A</option>
+                <option value="Clasa a VII-a B">Clasa a VII-a B</option>
+                <option value="Clasa a VII-a C">Clasa a VII-a C</option>
+              </select>
+            </label>
+            <button id="add-director-student-btn" type="button">Adauga Elev</button>
+            <p class="error-message hidden" id="director-student-add-error"></p>
+
+            <h4>Profesori activi</h4>
+            <ul class="class-list" id="director-professor-list"></ul>
+            <h4>Elevi activi</h4>
+            <ul class="class-list" id="director-student-list"></ul>
+          </div>
+        </div>
+
+        <aside class="summary-panel">
+          <h3>Control Director</h3>
+          <p class="notice" id="director-notice">Adauga si vizualizeaza profesorii si elevii din scoala.</p>
+          <ul class="class-list" id="director-schedule"></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Autentificare</h2>
+      <p id="login-role-text">Logheaza-te ca Elev</p>
+      <label>
+        Email
+        <input type="email" id="login-email" placeholder="email@exemplu.ro" />
+      </label>
+      <div id="login-class-group">
+        <label>
+          Clasa
+          <select id="login-class">
+            <option value="">Selecteaza clasa</option>
+            <option value="Clasa a V-a A">Clasa a V-a A</option>
+            <option value="Clasa a V-a B">Clasa a V-a B</option>
+            <option value="Clasa a VI-a A">Clasa a VI-a A</option>
+            <option value="Clasa a VI-a B">Clasa a VI-a B</option>
+            <option value="Clasa a VII-a A">Clasa a VII-a A</option>
+            <option value="Clasa a VII-a B">Clasa a VII-a B</option>
+            <option value="Clasa a VII-a C">Clasa a VII-a C</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="login-submit" type="button">Intra</button>
+        <button id="login-cancel" type="button" class="secondary">Anuleaza</button>
+      </div>
+      <p class="error-message hidden" id="login-error">Completeaza email-ul si clasa corect.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
